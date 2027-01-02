@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Meridian Retail</title>
+<!-- 15 Dec 2026 (Imran): public Retail = the Retail view of the master page: Meridian brand sidebar and top bar, the licence-safe
+     retail preview (retail_app.html) inside. Written by mx_public.py; no data of its own. -->
+<script>try{var t=localStorage.getItem('mx-theme');if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<style>
+@font-face{font-family:MerBody;src:url(mer-body.woff2) format('woff2');font-display:swap}@font-face{font-family:MerHead;src:url(mer-head.woff2) format('woff2');font-display:swap}
+:root{--side:224px;--top:60px;--bg:#e9f1ef;--sbg:#122f39;--sfg:#fff;--smut:rgba(255,255,255,.78);--ssec:rgba(255,255,255,.74);--sfaint:rgba(255,255,255,.56);
+  --on-bg:#fff;--on-fg:#0d4843;--ico-bg:#e9f2f0;--ico-fg:#105650;--logo-bg:#fff;--logo-fg:#105650;--crumb:rgba(255,255,255,.7);--line:rgba(255,255,255,.14);--hover:rgba(255,255,255,.08);--frame:transparent}
+html[data-theme=dark]{--bg:#050506;--sbg:linear-gradient(#0a0a0b 0,#0a0a0b 60px,#0f0f10 100%);--sfg:#f4f4f5;--smut:#9b9ba3;--ssec:rgba(244,244,245,.62);--sfaint:#6c6c74;
+  --on-bg:#26272b;--on-fg:#fff;--ico-bg:rgba(255,255,255,.14);--ico-fg:#fff;--logo-bg:linear-gradient(135deg,#2a9d8f,#105650);--logo-fg:#fff;--crumb:#2a9d8f;--line:rgba(42,157,143,.28);--hover:rgba(255,255,255,.05);--frame:rgba(42,157,143,.28)}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:#161617;font:16px/1.5 MerBody,Inter,ui-sans-serif,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--sbg);color:var(--sfg);display:flex;flex-direction:column;padding:16px 12px;gap:2px;overflow-y:auto;border-right:1px solid var(--frame);z-index:3}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 6px 14px}.logo{width:30px;height:30px;border-radius:9px;background:var(--logo-bg);color:var(--logo-fg);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.brand b{display:block;font:700 14.25px/1.2 MerHead,"Inter Tight",MerBody,sans-serif;letter-spacing:-.025em}.brand span{display:block;color:var(--sfaint);font-size:10.2px;letter-spacing:.12em;text-transform:uppercase;line-height:1.5;margin-top:2px}
+.sec{color:var(--ssec);font-size:11.1px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:14px 10px 6px;border-top:1px solid var(--line);margin-top:6px}.sec:first-of-type{border-top:0;margin-top:0}
+.nav{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:12px;cursor:pointer;color:var(--smut);font-size:13.2px;min-height:40px}
+.nav:hover{background:var(--hover);color:var(--sfg)}.nav:focus-visible{outline:2px solid #2a9d8f;outline-offset:1px}
+.nav[aria-current=true]{background:var(--on-bg);color:var(--on-fg);box-shadow:0 8px 20px -10px rgba(0,0,0,.35)}
+.ico{width:24px;height:24px;border-radius:8px;background:var(--ico-bg);color:var(--ico-fg);display:grid;place-items:center;font-size:10.5px;font-weight:700;flex:none;padding:0 4px}
+.foot{margin-top:auto;padding:14px 6px 0;display:flex;gap:8px}.tb{all:unset;cursor:pointer;flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:8px 6px;font-size:12.5px;color:var(--sfg)}.tb:hover{background:var(--hover)}
+.top{position:fixed;top:0;left:var(--side);right:0;height:var(--top);background:var(--sbg);color:var(--sfg);display:flex;align-items:center;gap:14px;padding:0 28px;border-bottom:1px solid var(--frame);z-index:2}
+html[data-theme=dark] .top{background:#0a0a0b}
+.ttl{font:600 18px/1.4 MerHead,"Inter Tight",MerBody,sans-serif;letter-spacing:-.025em}.crumb{color:var(--crumb);font-size:9.9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.sp{flex:1}.pill{color:var(--sfaint);font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}.home{color:var(--sfg);text-decoration:none;font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:7px 13px;white-space:nowrap}.home:hover{background:var(--hover)}
+#app{position:fixed;left:var(--side);top:var(--top);right:0;bottom:0;width:calc(100% - var(--side));height:calc(100% - var(--top));border:0;background:var(--bg);display:block}
+.mtop{display:none}
+@media (max-width:899px){
+  .side,.top{display:none}#app{left:0;top:48px;width:100%;height:calc(100% - 48px)}
+  .mtop{display:flex;position:fixed;top:0;left:0;right:0;height:48px;align-items:center;gap:10px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));background:var(--sbg);color:var(--sfg);z-index:2}
+  html[data-theme=dark] .mtop{background:#0a0a0b;border-bottom:1px solid var(--frame)}
+  .mtop b{font:700 14px/1 MerHead,MerBody,sans-serif}.mtop .sp{flex:1}.mtop a,.mtop button{all:unset;cursor:pointer;color:var(--sfg);font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+}
+</style></head>
+<body>
+<aside class="side" aria-label="Sections">
+  <div class="brand"><div class="logo">M</div><div><b>Meridian Retail</b><span>Your daily market guide</span></div></div>
+  <div id="nav"></div>
+  <div class="foot"><button class="tb" id="th" type="button" aria-label="Switch dark or light mode">◐ Theme</button><a class="tb" href="index.html" style="text-decoration:none">Home</a></div>
+</aside>
+<header class="top"><div><div class="ttl" id="ttl">Today</div><div class="crumb">Preview · times in Bangladesh time (BD)</div></div><div class="sp"></div>
+  <span class="pill">Preview: numbers and key findings locked</span><a class="home" href="index.html">← Meridian</a></header>
+<div class="mtop"><div class="logo">M</div><b>Meridian Retail</b><div class="sp"></div><button id="th2" type="button">◐</button><a href="index.html">Home</a></div>
+<iframe id="app" title="Meridian Retail"></iframe>
+<script>
+(function () {
+  var NAV = [['Overview', [['#today', 'T', 'Today'], ['#news', 'N', 'News'], ['#macro', 'Mc', 'Macro'], ['#week', 'W', 'Week ahead'], ['#glance', 'G', 'Market at a glance']]],
+    ['Daily guide', [['#desk/brief', 'S', 'Start of day'], ['#desk/house', 'L', 'Which way it leans'], ['#desk/risk', 'R', 'Stay safe'], ['#desk/eq', 'St', 'Stocks today'], ['#desk/alerts', 'C', 'What changed']]],
+    ['Setups', [['#setups', 'Se', 'Trade setups']]],
+    ['Markets', [['#markets', 'M', 'All markets']]],
+    ['Research', [['#stocks', 'SM', 'US stocks'], ['#rank', 'Rk', 'Strength ranking'], ['#world', 'Wo', 'World stocks']]],
+    ['Does it work?', [['#evidence', 'E', 'Track record'], ['#size', '$', 'Position size'], ['#learn', 'L', 'How to use it'], ['#learning', 'Lg', 'Learning']]]];
+  var TT = { today: 'Today', news: 'News', macro: 'Macro', week: 'Week ahead', glance: 'Market at a glance', desk: 'Daily guide', setups: 'Trade setups', markets: 'Markets', m: 'Market',
+    stocks: 'US stocks', rank: 'Strength ranking', world: 'World stocks', evidence: 'Does it work?', size: 'Position size', learn: 'How to use it', health: 'Data health' };
+  var nav = document.getElementById('nav'), f = document.getElementById('app'), h = '';
+  NAV.forEach(function (g) { h += '<div class="sec">' + g[0] + '</div>' + g[1].map(function (i) { return '<button class="nav" type="button" data-h="' + i[0] + '" aria-current="false"><span class="ico">' + i[1] + '</span><span>' + i[2] + '</span></button>'; }).join(''); });
+  nav.innerHTML = h;
+  var ok = /^#(today|news|macro|week|glance|desk|setups|markets|m|stocks|rank|world|evidence|size|learn|health)\b/;
+  var start = ok.test(location.hash) ? location.hash : '#today';
+  f.src = location.hash === '#learning' ? 'guide.html' : 'retail_app.html?embed=1' + start;
+  var HIDE = '@media (min-width:900px){header.top,.tnav,#topnav{display:none!important}}.backadm{display:none!important}';
+  function theme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  function push() { try { var d = f.contentDocument; if (!d) return; var r = d.documentElement; if (r.getAttribute('data-theme') !== theme()) r.setAttribute('data-theme', theme());
+    if (!d.getElementById('shell-css') && d.head) { var s = d.createElement('style'); s.id = 'shell-css'; s.textContent = HIDE; d.head.appendChild(s); } } catch (e) {} }
+  f.addEventListener('load', push);
+  function sync() {
+    push(); if (inGuide()) return; var hh = ''; try { hh = f.contentWindow.location.hash || '#today'; } catch (e) { return; }
+    var seg = hh.slice(1).split('/')[0] || 'today', full = hh.split('/').slice(0, 2).join('/');
+    [].forEach.call(nav.querySelectorAll('.nav'), function (b) { var k = b.getAttribute('data-h'), on = /^#desk\//.test(k) ? k === full : (k === '#' + seg || (seg === 'm' && k === '#markets'));
+      b.setAttribute('aria-current', String(on)); });
+    document.getElementById('ttl').textContent = TT[seg] || 'Meridian Retail';
+    if (location.hash !== hh) { try { history.replaceState(null, '', location.pathname + hh); } catch (e) {} }
+  }
+  setInterval(sync, 500);
+  function inGuide() { try { return /guide\.html/.test(f.contentWindow.location.pathname); } catch (e) { return /guide\.html/.test(f.src); } }
+  nav.addEventListener('click', function (e) { var b = e.target.closest('[data-h]'); if (!b) return; var hh = b.getAttribute('data-h');
+    if (hh === '#learning') { f.src = 'guide.html'; [].forEach.call(nav.querySelectorAll('.nav'), function (x) { x.setAttribute('aria-current', String(x === b)); }); document.getElementById('ttl').textContent = 'Learning'; try { history.replaceState(null, '', location.pathname + '#learning'); } catch (x) {} return; }
+    if (inGuide()) { f.src = 'retail_app.html?embed=1' + hh; return; }
+    try { f.contentWindow.location.hash = hh; } catch (x) { f.src = 'retail_app.html?embed=1' + hh; } sync(); });
+  window.addEventListener('hashchange', function () { if (location.hash === '#learning') { if (!inGuide()) f.src = 'guide.html'; return; } if (!ok.test(location.hash)) return; if (inGuide()) { f.src = 'retail_app.html?embed=1' + location.hash; return; } try { if (f.contentWindow.location.hash !== location.hash) f.contentWindow.location.hash = location.hash; } catch (e) {} });
+  function flip() { var t = theme() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('mx-theme', t); } catch (e) {} push(); }
+  document.getElementById('th').onclick = flip; document.getElementById('th2').onclick = flip;
+})();
+</script>
+</body></html>
